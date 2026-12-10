@@ -393,7 +393,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 let current = WOS[0].id, filter = "all", q = "";
 
 const itemId = (wo, sec, i) => `${wo.id}|${sec.key}|${i}`;
-WOS.forEach(wo=>{ const v=wo.verify||{}; wo.sections.forEach(sec=>sec.items.forEach((_,i)=>{ const k=sec.key+"|"+i, id=itemId(wo,sec,i); if(v[k]&&v[k][0]==="ok"&&!S["seed|"+id]){ S[id]="Verified "+(wo.checked||""); S["seed|"+id]=1; } })); });
+WOS.forEach(wo=>{ const v=wo.verify||{}; wo.sections.forEach(sec=>sec.items.forEach((_,i)=>{ const k=sec.key+"|"+i, id=itemId(wo,sec,i); if(v[k]&&v[k][0]==="ok"&&!S["seed|"+id]){ S[id]="Verified "+(((v[k][1]||"").match(/\d{1,2} [A-Z][a-z]{2} 20\d\d/)||[])[0]||wo.checked||""); S["seed|"+id]=1; } })); });
 save();
 const norm = it => Array.isArray(it) ? it : [it];
 function stats(wo, secFilter){
